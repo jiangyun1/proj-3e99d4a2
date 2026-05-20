@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+
+<head>
+  <link rel="stylesheet" href="https://unpkg.com/element-ui/lib/theme-chalk/index.css">
+  <!-- import Vue before Element -->
+  <script src="https://cdn.jsdelivr.net/npm/vue@2.6.14/dist/vue.js"></script>
+  <!-- import element-ui JavaScript -->
+  <script src="https://unpkg.com/element-ui/lib/index.js"></script>
+  <div id="app">
+
+    <el-row>
+      <el-row>
+        <div v-if="good==''" style="margin-left: 30%;">Username：<el-input v-model="input" style="width: 50%;height: 50px;"></el-input>
+          <el-button @click="dianji" type="primary" size="mini">Login</el-button>
+        </div>
+
+      </el-row>
+      <el-card v-if="good=='1'">
+        <el-button type="primary" size="small" @click="dianjiadd">Topics</el-button>
+
+        <el-table v-loading="loading" :data="topics" style="width: 100%" row-key="id"
+          :header-cell-style="{ 'text-align': 'center' }"
+          :tree-props="{ children: 'children', hasChildren: 'hasChildren' }" border>
+          <el-table-column label="title">
+            <template slot-scope="scope">
+
+              <p @click="dianjj(scope.row)">{{scope.row.title}}</p>
+            </template>
+          </el-table-column>
+        </el-table>
+        <!-- <el-button style="float: right;" type="primary" size="small" @click="dianjiade">delete</el-button> -->
+      </el-card>
+      <el-dialog :visible.sync="dialogVisible"  width="30%">
+        <h1>{{posts.icon}}{{posts.user}}</h1>
+        <div v-for="(item,index) in posts.posts" :key="index">
+          <P>{{item.text}}</P>
+          <p>{{item.user}}</p>
+        </div>
+        <el-input v-model="input1" style="width: 50%;" placeholder="My reply"></el-input>
+        <el-button @click="dianjidd()">Post</el-button>
+        <el-button @click="dianjidd1()">delete</el-button>
+      </el-dialog>
+    </el-row>
+
+  </div>
+
+</head>
+
+
+<script>
+  var demo = new Vue({
+    el: "#app",
+    data() {
+      return {
+        input1: '',
+        posts: {},
+        users: [
+          { "username": "norman", "name": "Norman C. Lowery" },
+          { "username": "josa", "name": "Jósa Marcsa" },
+          { "username": "amanda", "name": "Amanda Costa Rodrigues" },
+          { "username": "tiina", "name": "Tiina Takko" },
+          { "username": "owen", "name": "Owen Dow" }
+        ],
+        topics: [
+          {
+            "title": "Does anybody play an instrument?",
+            "icon": "🎸",
+            "user": "norman",
+            "id": 1,
+            "posts": [
+              {
+                "text": "I love to play guitar, anybody else?",
+                "user": "norman"
+              },
+              {
+                "text": "Not me.",
+                "user": "amanda"
+              },
+              {
+                "text": "Ok. Thanks for your contribution @amanda",
+                "user": "norman"
+              },
+              {
+                "text": "I play the air drums!",
+                "user": "owen"
+              }
+            ]
+          },
+          {
+            "title": "Hey everybody!",
+            "user": "josa",
+            "icon": "👋",
+            "id": 2,
+            "posts": [
+              {
+                "text": "I love making new friends!",
+                "user": "josa"
+              },
+              {
+                "text": "Welcome @josa",
+                "user": "owen"
+              },
+              {
+                "text": "Thanks Owen",
+                "user": "josa"
+              },
+              {
+                "text": "Who invited Josa?.",
+                "user": "amanda"
+              },
+              {
+                "text": "@amanda be nice. Last warning.",
+                "user": "norman"
+              }
+            ]
+          }
+        ]
+      };
+    },
+
+    computed: {
+
+    },
+    mounted() {
+
+    },
+
+    methods: {
+      dianjidd1() {
+        this.posts.posts.pop()
+      },
+      dianjidd() {
+        this.posts.posts.push({
+          text: this.input1,
+        })
+      },
+
+      dianjj(val) {
+        this.posts = val
+        console.log(this.posts);
+        this.dialogVisible = true
+      },
+      dianji() {
+        this.good = ''
+        this.users.forEach(item => {
+          if (this.input == item.username) {
+            this.good = '1'
+          }
+        })
+        if (this.good == '1') {
+          this.$message({
+            message: 'success',
+            type: 'success'
+          });
+
+        } else {
+          this.$message.error('error');
+        }
+      },
+      edit(val) {
+        this.formInline = val
+        this.dialogVisible = true
+      },
+      dianjiadd() {
+        this.tableDataone.push({
+          name: '1',
+          totalCount: "Tom",
+          passedCount: "slel",
+          unPassedCount: "vsjj"
+        })
+      },
+      dianjiade() {
+        this.tableDataone.pop()
+      },
+    }
+  });
+</script>
